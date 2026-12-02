@@ -6,5 +6,5 @@ data class User (
 
     @DocumentId
     val userID: String = "",
-    var displayname: String = ""
+    var displayName: String = ""
 )
