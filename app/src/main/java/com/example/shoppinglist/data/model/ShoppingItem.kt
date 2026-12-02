@@ -9,9 +9,9 @@ data class ShoppingItem (
     val quantity: String = "",
     val category: String = "Other",
 
-    var isChecked: Boolean = false,
-    var addedBy: String = "",
-    var createdAt: Long = System.currentTimeMillis()
+    val checked: Boolean = false,
+    val addedBy: String = "",
+    val createdAt: Long = System.currentTimeMillis()
 
 
 )
