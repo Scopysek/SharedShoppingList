@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "574402672197",
+    "project_id": "sharedshoppinglist-3476c",
+    "storage_bucket": "sharedshoppinglist-3476c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574402672197:android:d0c685b18fc75d42a7152c",
+        "android_client_info": {
+          "package_name": "com.example.shoppinglist"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBG4oY3oSAj_QHylfF4msxtr4q-o-2bmFM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
