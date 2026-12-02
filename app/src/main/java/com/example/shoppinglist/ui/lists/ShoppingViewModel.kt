@@ -31,7 +31,7 @@ class ShoppingViewModel(
             emit(emptyList())
         }
 
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     fun addItem(name: String, quantity: String) {
         if (name.isBlank()) return
@@ -41,7 +41,6 @@ class ShoppingViewModel(
         )
     }
 
-    // Přepne stav položky: odškrtnutá se zaškrtne a naopak
     fun toggle(item: ShoppingItem) = repo.setChecked(listId, item.id, !item.checked)
 
     // Smaže položku
