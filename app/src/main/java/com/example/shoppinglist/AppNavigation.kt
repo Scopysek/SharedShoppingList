@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.shoppinglist.ui.LoginScreen
 import com.example.shoppinglist.ui.SignUpScreen
 import com.example.shoppinglist.ui.lists.ShoppingListScreen
+import com.google.firebase.auth.FirebaseAuth
 
 object Routes {
     const val LOGIN = "login"
@@ -22,7 +23,7 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Routes.LOGIN
+        startDestination = if (FirebaseAuth.getInstance().currentUser != null) Routes.HOME else Routes.LOGIN
     ) {
 
         composable(Routes.LOGIN) {
@@ -56,7 +57,16 @@ fun AppNavigation() {
         }
 
         composable(Routes.HOME) {
-            ShoppingListScreen()
+            ShoppingListScreen(
+                onLogout = {
+                    FirebaseAuth.getInstance().signOut();
+
+                    navController.navigate(Routes.LOGIN){
+                            popUpTo(Routes.HOME) { inclusive = true }
+                        }
+
+                }
+            )
         }
     }
 }
