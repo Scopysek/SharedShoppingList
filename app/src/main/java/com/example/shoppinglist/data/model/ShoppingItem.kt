@@ -6,9 +6,7 @@ data class ShoppingItem (
     @DocumentId
     val id: String = "",
     val name: String = "",
-    val quantity: String = "",
-    val category: String = "Other",
-
+    val quantity: Int = 1,
     val checked: Boolean = false,
     val addedBy: String = "",
     val createdAt: Long = System.currentTimeMillis()

@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.callbackFlow
 
 
 class ShoppingRepository(
-    private val db: FirebaseFirestore = FirebaseFirestore.getInstance() // instance databáze
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
 ) {
 
     private fun items(listId: String) =
