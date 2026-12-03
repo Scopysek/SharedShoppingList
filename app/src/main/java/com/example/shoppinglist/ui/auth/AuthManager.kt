@@ -1,6 +1,11 @@
 package com.example.shoppinglist.ui.auth
 
+import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 
 
 fun registerUser(
@@ -26,11 +31,15 @@ fun registerUser(
     ).addOnCompleteListener { task ->
         if (task.isSuccessful) {
             onSuccess()
-        }
-        else {
-            onError(
-                task.exception?.message ?: "Registration failed"
-            )
+        } else {
+            val message = when (task.exception) {
+                is FirebaseAuthUserCollisionException -> "This e-mail is already used"
+                is FirebaseAuthWeakPasswordException -> "Password is weak"
+                is FirebaseAuthInvalidCredentialsException -> "E-mail has wrong format"
+                is FirebaseNetworkException -> "No internet connection"
+                else -> task.exception?.message ?: "Registration failed"
+            }
+            onError(message)
         }
     }
 }
@@ -42,14 +51,23 @@ fun loginUser(
     onError: (String) -> Unit
 ){
     if (email.isBlank() || password.isBlank()) {
-        onError("Vyplň e-mail a heslo")
+        onError("Please enter your email and password")
         return
     }
     FirebaseAuth.getInstance()
         .signInWithEmailAndPassword(email.trim(), password)
         .addOnCompleteListener { task ->
-            if (task.isSuccessful) onSuccess()
-            else onError(task.exception?.message ?: "Přihlášení se nezdařilo")
+            if (task.isSuccessful) {
+                onSuccess()
+            } else {
+                val message = when (task.exception) {
+                    is FirebaseAuthInvalidCredentialsException,
+                    is FirebaseAuthInvalidUserException -> "Incorrect e-mail or password"
+                    is FirebaseNetworkException -> "No internet connection"
+                    else -> task.exception?.message ?: "Login failed"
+                }
+                onError(message)
+            }
         }
 }
 
