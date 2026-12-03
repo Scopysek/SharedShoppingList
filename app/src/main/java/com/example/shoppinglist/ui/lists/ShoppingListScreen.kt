@@ -2,6 +2,7 @@
 package com.example.shoppinglist.ui.lists
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -15,7 +16,8 @@ import com.example.shoppinglist.ui.components.ShoppingItemRow
 
 @Composable
 fun ShoppingListScreen(
-    viewModel: ShoppingViewModel = viewModel()
+    viewModel: ShoppingViewModel = viewModel(),
+    onLogout: () -> Unit
 ) {
     val items by viewModel.items.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
@@ -29,6 +31,13 @@ fun ShoppingListScreen(
             .padding(16.dp)
             .padding(top = 48.dp)
     ) {
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TextButton(onClick = onLogout) { Text("Odhlásit") }
+        }
         error?.let {
             Text(
                 text = "Chyba: $it",
@@ -87,7 +96,8 @@ fun ShoppingListScreen(
                     item = item,
                     onCheckedChange = { checked ->
                         viewModel.toggle(item)
-                    }
+                    },
+                    onDelete = {viewModel.delete(item)}
                 )
             }
         }
