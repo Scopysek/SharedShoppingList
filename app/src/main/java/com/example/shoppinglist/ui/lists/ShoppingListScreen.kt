@@ -28,14 +28,17 @@ fun ShoppingListScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .imePadding()
             .padding(16.dp)
             .padding(top = 48.dp)
     ) {
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            Text("Shopping list")
             TextButton(onClick = onLogout) { Text("Odhlásit") }
         }
         error?.let {
@@ -45,6 +48,28 @@ fun ShoppingListScreen(
             )
         }
 
+
+
+        Spacer(Modifier.height(12.dp))
+
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(
+                items = items,
+                key = { it.id },
+                contentType = { "shopping_item" }
+            ) { item ->
+                ShoppingItemRow(
+                    item = item,
+                    onCheckedChange = { checked ->
+                        viewModel.toggle(item)
+                    },
+                    onDelete = {viewModel.delete(item)}
+                )
+            }
+        }
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -78,27 +103,6 @@ fun ShoppingListScreen(
                 }
             ) {
                 Text("+")
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            items(
-                items = items,
-                key = { it.id },
-                contentType = { "shopping_item" }
-            ) { item ->
-                ShoppingItemRow(
-                    item = item,
-                    onCheckedChange = { checked ->
-                        viewModel.toggle(item)
-                    },
-                    onDelete = {viewModel.delete(item)}
-                )
             }
         }
     }

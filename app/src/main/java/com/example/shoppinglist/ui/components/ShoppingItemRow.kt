@@ -1,15 +1,20 @@
 
 package com.example.shoppinglist.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.data.model.ShoppingItem
 
@@ -19,31 +24,144 @@ fun ShoppingItemRow(
     onCheckedChange: (Boolean) -> Unit,
     onDelete: () -> Unit
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Checkbox(checked = item.checked, onCheckedChange = onCheckedChange)
+    var expanded by remember(item.id) {
+        mutableStateOf(false)
+    }
 
-        // Název s počtem a pod ním malým písmem, kdo položku přidal
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "${item.name} (${item.quantity})",
-                // Odškrtnutá položka je přeškrtnutá
-                textDecoration = if (item.checked) TextDecoration.LineThrough else null
-            )
-            if (item.addedBy.isNotBlank()) {
-                Text(
-                    text = item.addedBy,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.outline
-                )
+    val cardShape = RoundedCornerShape(18.dp)
+
+    val screenBackground = Color(0xFFFAFAFA)
+
+    val backgroundColor by animateColorAsState(
+        targetValue = if (item.checked)
+            Color(0xFFE0E0E0)
+        else
+            Color(0xFFF5F5F5),
+        label = "background"
+    )
+
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value == SwipeToDismissBoxValue.EndToStart) {
+                onDelete()
+                true
+            } else {
+                false
             }
         }
+    )
 
-        // Ikona koše smaže položku ze sdíleného seznamu
-        IconButton(onClick = onDelete) {
-            Icon(Icons.Default.Delete, contentDescription = "Smazat")
+    SwipeToDismissBox(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp)
+            .background(screenBackground),
+
+        state = dismissState,
+        enableDismissFromStartToEnd = false,
+
+        backgroundContent = {
+            val direction = dismissState.dismissDirection
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        color = if (
+                            direction == SwipeToDismissBoxValue.EndToStart
+                        ) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            screenBackground
+                        },
+                        shape = cardShape
+                    )
+                    .padding(end = 20.dp),
+
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                if (direction == SwipeToDismissBoxValue.EndToStart) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Delete",
+                        tint = MaterialTheme.colorScheme.onError
+                    )
+                }
+            }
+        }
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .animateContentSize(),
+
+            shape = cardShape,
+
+            colors = CardDefaults.cardColors(
+                containerColor = backgroundColor
+            ),
+
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 0.dp
+            ),
+
+            onClick = {
+                expanded = !expanded
+            }
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = item.checked,
+                    onCheckedChange = onCheckedChange
+                )
+
+                Spacer(Modifier.width(8.dp))
+
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = item.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        textDecoration = if (item.checked)
+                            TextDecoration.LineThrough
+                        else null
+                    )
+
+                    if (expanded && item.addedBy.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+
+                        Text(
+                            text = "Přidal: ${item.addedBy}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = item.quantity,
+                        modifier = Modifier.padding(
+                            horizontal = 10.dp,
+                            vertical = 6.dp
+                        ),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
         }
     }
 }
