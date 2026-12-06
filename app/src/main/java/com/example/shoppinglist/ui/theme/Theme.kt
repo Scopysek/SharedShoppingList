@@ -45,14 +45,11 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun SharedShoppingListTheme(
-    // Podle nastavení telefonu: tmavý nebo světlý režim
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamické barvy z tapety (Android 12+). Vypnuto, ať se použije naše paleta.
-    // Kdybys je chtěl zpět, změň na true.
+
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    // Vybere schéma: dynamické (pokud je zapnuté a podporované), jinak naše
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current

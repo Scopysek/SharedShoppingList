@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.androidx.room3.common)
 
     // Tests
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
