@@ -13,19 +13,19 @@ import android.os.Build
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.TextFieldColors
 
-// Barevné schéma pro tmavý režim (zelená paleta)
+// Barevné schéma pro tmavý režim
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF81C784),              // hlavní barva: tlačítka, zaškrtnutí
-    onPrimary = Color(0xFF0B3D10),            // text/ikony na hlavní barvě
-    primaryContainer = Color(0xFF1B5E20),     // pozadí štítku s počtem
-    onPrimaryContainer = Color(0xFFC8E6C9),   // text ve štítku
-    background = Color(0xFF101410),           // pozadí obrazovky
+    primary = Color(0xFF81C784),
+    onPrimary = Color(0xFF0B3D10),
+    primaryContainer = Color(0xFF1B5E20),
+    onPrimaryContainer = Color(0xFFC8E6C9),
+    background = Color(0xFF101410),
     onBackground = Color(0xFFE1E8DF),
-    surface = Color(0xFF101410),              // povrchy (lišty, dialogy)
-    onSurface = Color(0xFFE1E8DF),            // text na povrchu
-    surfaceVariant = Color(0xFF2A322A),       // odškrtnuté položky
-    surfaceContainer = Color(0xFF1A211A),     // běžné karty v seznamu
-    outline = Color(0xFF8A938A)               // tlumený text, ohraničení
+    surface = Color(0xFF101410),
+    onSurface = Color(0xFFE1E8DF),
+    surfaceVariant = Color(0xFF2A322A),
+    surfaceContainer = Color(0xFF1A211A),
+    outline = Color(0xFF8A938A)
 )
 
 // Barevné schéma pro světlý režim
@@ -45,6 +45,7 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun SharedShoppingListTheme(
+    //ulazim true/false pokud je/neni dark theme
     darkTheme: Boolean = isSystemInDarkTheme(),
 
     dynamicColor: Boolean = false,
